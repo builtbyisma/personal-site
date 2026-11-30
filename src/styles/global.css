@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display:
+    "Archivo Black", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    --ink: #111018;
+    --ink-deep: #09080d;
+    --cream: #f8f5ea;
+    --violet: #793dff;
+    --violet-deep: #5e21d9;
+    --lime: #d4ff27;
+    --vermilion: #ff5836;
+    --yellow: #ffdc44;
+
+    /* Semantic Light (Cream paper + hard ink) */
+    --bg: #f8f5ea;
+    --surface: #ffffff;
+    --surface-alt: #efead8;
+    --fg: #111018;
+    --fg-muted: #3c3a47;
+    --border: #111018;
+    --shadow: #111018;
+  }
+
+  .dark {
+    /* Semantic Dark (Deep ink + cream/lime contrast) */
+    --bg: #111018;
+    --surface: #181624;
+    --surface-alt: #211e30;
+    --fg: #f8f5ea;
+    --fg-muted: #b8b3c7;
+    --border: #f8f5ea;
+    --shadow: #050408;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::selection {
+    background-color: var(--lime);
+    color: var(--ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--violet);
+    outline-offset: 2px;
+  }
+}
+
+/* Neo-Brutalist utility classes */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.nb-border {
+  border: 3px solid var(--border);
+}
+
+.nb-border-ink {
+  border: 3px solid var(--ink);
+}
+
+.nb-shadow {
+  box-shadow: 6px 6px 0 0 var(--shadow);
+}
+
+.nb-shadow-sm {
+  box-shadow: 4px 4px 0 0 var(--shadow);
+}
+
+.nb-shadow-lg {
+  box-shadow: 10px 10px 0 0 var(--shadow);
+}
+
+.nb-shadow-ink {
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+
+.nb-shadow-ink-sm {
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.nb-lift {
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nb-lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 0 var(--shadow);
+}
+
+.nb-lift:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--shadow);
+}
+
+.nb-lift-ink {
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nb-lift-ink:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 0 var(--ink);
+}
+
+.nb-lift-ink:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+/* Graphic textures matching README SVGs */
+.bg-dots-dark {
+  background-image: radial-gradient(
+    rgba(17, 16, 24, 0.25) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
+}
+
+.bg-dots-light {
+  background-image: radial-gradient(
+    rgba(248, 245, 234, 0.14) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 20px 20px;
+}
+
+.bg-grid-lime {
+  background-image:
+    linear-gradient(to right, rgba(73, 103, 12, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(73, 103, 12, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-checkered {
+  background-image:
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ink) 75%);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+}
+
+.bg-checkered-cream {
+  background-image:
+    linear-gradient(45deg, var(--cream) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--cream) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--cream) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--cream) 75%);
+  background-size: 28px 28px;
+  background-position:
+    0 0,
+    0 14px,
+    14px -14px,
+    -14px 0;
+}
+
+/* Reveal animation */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Prose styles for MDX project pages */
+.prose-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--border);
+  color: var(--fg);
+}
+
+.prose-content h2:first-child {
+  margin-top: 0;
+}
+
+.prose-content h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--fg);
+}
+
+.prose-content p {
+  color: var(--fg-muted);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  margin-bottom: 1.15rem;
+}
+
+.prose-content ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+  color: var(--fg-muted);
+}
+
+.prose-content li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.7;
+}
+
+.prose-content li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--violet);
+}
+
+.dark .prose-content li::before {
+  color: var(--lime);
+}
+
+.prose-content strong {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.prose-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 600;
+  padding: 0.12rem 0.4rem;
+  background-color: var(--ink);
+  color: var(--lime);
+}

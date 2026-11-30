@@ -1,0 +1,129 @@
+---
+import { siteConfig } from "@/data/site";
+import {
+  getDictionary,
+  getLocalizedPath,
+  type Locale,
+  type RouteKey,
+} from "@/i18n/utils";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const pathname = Astro.url.pathname;
+
+const navItems: { index: string; key: RouteKey; label: string }[] = [
+  { index: "01", key: "projects", label: t.nav.projects },
+  { index: "02", key: "about", label: t.nav.about },
+  { index: "03", key: "contact", label: t.nav.contact },
+];
+
+function isActive(href: string): boolean {
+  const normCurrent = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  const normHref = href.endsWith("/") ? href : `${href}/`;
+  return normCurrent.startsWith(normHref);
+}
+---
+
+<header class="sticky top-0 z-40 border-b-[3px] border-[var(--border)] bg-[var(--bg)]">
+  <div class="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <a
+      href={getLocalizedPath("home", locale)}
+      class="nb-border-ink nb-shadow-ink-sm nb-lift-ink inline-flex items-center gap-2 bg-[var(--ink)] px-3 py-1.5 font-mono text-xs font-bold tracking-tight text-[var(--cream)] sm:text-sm"
+    >
+      <span class="h-2.5 w-2.5 rounded-full bg-[var(--lime)]" aria-hidden="true"></span>
+      <span>{siteConfig.handle}</span>
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden items-center gap-2 md:flex">
+      {
+        navItems.map((item) => {
+          const href = getLocalizedPath(item.key, locale);
+          const active = isActive(href);
+          return (
+            <a
+              href={href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wide transition-colors",
+                active
+                  ? "nb-border-ink nb-shadow-ink-sm bg-[var(--lime)] text-[var(--ink)]"
+                  : "text-[var(--fg)] hover:bg-[var(--violet)] hover:text-[var(--cream)]",
+              ]}
+            >
+              <span class="opacity-65">{item.index}/</span>
+              <span>{item.label}</span>
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <LanguageSwitcher locale={locale} />
+      <ThemeToggle locale={locale} />
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.nav.menuOpen}
+        class="nb-border nb-shadow-sm inline-flex h-9 items-center bg-[var(--violet)] px-3 font-mono text-xs font-bold uppercase text-[var(--cream)] md:hidden"
+      >
+        MENU
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile navigation"
+    class="hidden border-t-[3px] border-[var(--border)] bg-[var(--bg)] px-5 py-4 md:hidden"
+  >
+    <ul class="space-y-2.5">
+      {
+        navItems.map((item) => {
+          const href = getLocalizedPath(item.key, locale);
+          const active = isActive(href);
+          return (
+            <li>
+              <a
+                href={href}
+                aria-current={active ? "page" : undefined}
+                class:list={[
+                  "nb-border nb-shadow-sm flex items-center justify-between px-4 py-3 font-mono text-sm font-bold uppercase",
+                  active
+                    ? "bg-[var(--lime)] text-[var(--ink)]"
+                    : "bg-[var(--surface)] text-[var(--fg)]",
+                ]}
+              >
+                <span>{item.label}</span>
+                <span class="opacity-60">{item.index}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  function bindMobileMenu() {
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    if (!menuBtn || !mobileMenu) return;
+
+    menuBtn.onclick = () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      menuBtn.setAttribute("aria-expanded", String(!isHidden));
+    };
+  }
+
+  document.addEventListener("astro:page-load", bindMobileMenu);
+</script>

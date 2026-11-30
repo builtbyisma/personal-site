@@ -1,0 +1,41 @@
+---
+import { siteConfig } from "@/data/site";
+import { getDictionary, type Locale } from "@/i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-16 border-t-[3px] border-[var(--border)] bg-[var(--ink)] text-[var(--cream)]">
+  <div class="h-3 w-full bg-checkered-cream opacity-20" aria-hidden="true"></div>
+  <div class="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center">
+    <div>
+      <p class="font-display text-2xl tracking-tight text-[var(--cream)]">
+        {siteConfig.handle} <span class="text-[var(--lime)]">/ {year}</span>
+      </p>
+      <p class="mt-1 font-mono text-xs text-[var(--cream)]/70">
+        {t.footer.rights} · {siteConfig.location}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      {
+        siteConfig.socials.map((social) => (
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="border-2 border-[var(--cream)]/30 bg-[#181624] px-3.5 py-1.5 font-mono text-xs font-bold uppercase text-[var(--cream)] transition-colors hover:border-[var(--lime)] hover:bg-[var(--lime)] hover:text-[var(--ink)]"
+          >
+            {social.name} ↗
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</footer>

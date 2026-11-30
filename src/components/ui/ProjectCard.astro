@@ -1,0 +1,129 @@
+---
+import { getDictionary, getProjectPath, type Locale } from "@/i18n/utils";
+import { getProjectSlug, type ProjectEntry } from "@/lib/projects";
+
+interface Props {
+  project: ProjectEntry;
+  locale: Locale;
+  index: number;
+}
+
+const { project, locale, index } = Astro.props;
+const t = getDictionary(locale);
+const slug = getProjectSlug(project);
+const href = getProjectPath(slug, locale);
+const { title, tagline, description, category, tags, accent, badge, award } =
+  project.data;
+const num = String(index + 1).padStart(2, "0");
+
+const accentStyles = {
+  vermilion: {
+    card: "bg-[#ff5836] text-[#111018] bg-dots-dark",
+    title: "text-[#f8f5ea]",
+    desc: "text-[#1e0b08]",
+    kickerText: "text-[#d4ff27]",
+  },
+  violet: {
+    card: "bg-[#793dff] text-[#f8f5ea] bg-dots-dark",
+    title: "text-[#f8f5ea]",
+    desc: "text-[#f8f5ea]/90",
+    kickerText: "text-[#ffdc44]",
+  },
+  lime: {
+    card: "bg-[#d4ff27] text-[#111018] bg-grid-lime",
+    title: "text-[#111018]",
+    desc: "text-[#111018]/85",
+    kickerText: "text-[#d4ff27]",
+  },
+  yellow: {
+    card: "bg-[#ffdc44] text-[#111018] bg-dots-dark",
+    title: "text-[#111018]",
+    desc: "text-[#111018]/85",
+    kickerText: "text-[#ffdc44]",
+  },
+  cream: {
+    card: "bg-[var(--surface)] text-[var(--fg)]",
+    title: "text-[var(--fg)]",
+    desc: "text-[var(--fg-muted)]",
+    kickerText: "text-[#d4ff27]",
+  },
+} as const;
+
+const style = accentStyles[accent];
+---
+
+<article
+  data-project-card
+  data-category={category}
+  data-reveal
+  style={`--delay: ${index * 55}ms`}
+  class:list={[
+    "nb-border-ink nb-shadow-ink nb-lift-ink relative flex flex-col justify-between overflow-hidden p-6 sm:p-7",
+    style.card,
+  ]}
+>
+  <div>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span
+        class:list={[
+          "inline-block bg-[#111018] px-3 py-1 font-mono text-xs font-bold uppercase",
+          style.kickerText,
+        ]}
+      >
+        {badge ?? `${num} / ${category}`}
+      </span>
+    </div>
+
+    <h3
+      class:list={[
+        "font-display mt-5 text-3xl leading-[0.98] sm:text-4xl",
+        style.title,
+      ]}
+    >
+      <a href={href} class="hover:underline decoration-[3px] underline-offset-4">
+        {title}.
+      </a>
+    </h3>
+
+    {
+      tagline && (
+        <p class="mt-2 font-bold text-base leading-snug opacity-95">
+          {tagline}
+        </p>
+      )
+    }
+
+    <p class:list={["mt-3 text-sm leading-relaxed font-medium", style.desc]}>
+      {description}
+    </p>
+  </div>
+
+  <div class="mt-6 space-y-4">
+    {
+      award && (
+        <div class="nb-border-ink nb-shadow-ink-sm bg-[#ffdc44] px-3.5 py-2 text-[#111018]">
+          <p class="font-mono text-xs font-bold uppercase">{award}</p>
+        </div>
+      )
+    }
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div class="flex flex-wrap gap-1.5">
+        {
+          tags.slice(0, 4).map((tag) => (
+            <span class="bg-[#111018] px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#f8f5ea]">
+              {tag}
+            </span>
+          ))
+        }
+      </div>
+
+      <a
+        href={href}
+        class="nb-border-ink bg-[#f8f5ea] px-3.5 py-1.5 font-mono text-xs font-bold uppercase text-[#111018] transition-colors hover:bg-[#111018] hover:text-[#d4ff27]"
+      >
+        {t.projects.viewDetails} ↗
+      </a>
+    </div>
+  </div>
+</article>

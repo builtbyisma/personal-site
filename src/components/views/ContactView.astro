@@ -1,0 +1,33 @@
+---
+import ContactForm from "@/components/sections/ContactForm.astro";
+import { getDictionary, type Locale } from "@/i18n/utils";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<BaseLayout title={t.contact.metaTitle} description={t.contact.metaDescription} locale={locale}>
+  <section>
+    <div
+      data-reveal
+      class="nb-border-ink nb-shadow-ink mb-8 bg-[#ff5836] bg-dots-dark p-6 text-[#111018] sm:p-9"
+    >
+      <span class="inline-block bg-[#111018] px-3 py-1 font-mono text-xs font-bold uppercase text-[#d4ff27]">
+        {t.contact.kicker}
+      </span>
+      <h1 class="font-display mt-4 text-5xl leading-[0.92] text-[#f8f5ea] sm:text-7xl">
+        {t.contact.title}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base font-bold text-[#1e0b08]">
+        {t.contact.subtitle}
+      </p>
+    </div>
+
+    <ContactForm locale={locale} />
+  </section>
+</BaseLayout>

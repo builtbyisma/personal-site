@@ -1,0 +1,157 @@
+---
+import { getDictionary, getLocalizedPath, type Locale } from "@/i18n/utils";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  tagline?: string;
+  description: string;
+  locale: Locale;
+  category: string;
+  tags: string[];
+  date: Date;
+  accent?: "vermilion" | "violet" | "lime" | "yellow" | "cream";
+  badge?: string;
+  award?: string;
+  role: string;
+  status: string;
+  repoUrl?: string;
+  demoUrl?: string;
+}
+
+const {
+  title,
+  tagline,
+  description,
+  locale,
+  category,
+  tags,
+  date,
+  accent = "violet",
+  badge,
+  award,
+  role,
+  status,
+  repoUrl,
+  demoUrl,
+} = Astro.props;
+const t = getDictionary(locale);
+const year = date.getFullYear();
+
+const headerAccent = {
+  vermilion: "bg-[#ff5836] text-[#111018] bg-dots-dark",
+  violet: "bg-[#793dff] text-[#f8f5ea] bg-dots-dark",
+  lime: "bg-[#d4ff27] text-[#111018] bg-grid-lime",
+  yellow: "bg-[#ffdc44] text-[#111018] bg-dots-dark",
+  cream: "bg-[var(--surface)] text-[var(--fg)]",
+}[accent];
+---
+
+<BaseLayout title={title} description={description} locale={locale}>
+  <article>
+    <a
+      href={getLocalizedPath("projects", locale)}
+      class="nb-border nb-shadow-sm nb-lift inline-flex items-center gap-2 bg-[var(--surface)] px-4 py-2 font-mono text-xs font-bold uppercase text-[var(--fg)]"
+    >
+      <span aria-hidden="true">←</span>
+      <span>{t.projects.backToProjects}</span>
+    </a>
+
+    <header
+      data-reveal
+      class:list={[
+        "nb-border-ink nb-shadow-lg mt-6 p-6 sm:p-10",
+        headerAccent,
+      ]}
+    >
+      <span class="inline-block bg-[#111018] px-3 py-1 font-mono text-xs font-bold uppercase text-[#d4ff27]">
+        {badge ?? category}
+      </span>
+
+      <h1 class="font-display mt-4 text-5xl leading-[0.92] sm:text-7xl">
+        {title}.
+      </h1>
+
+      {
+        tagline && (
+          <p class="mt-3 text-xl font-bold opacity-95 sm:text-2xl">{tagline}</p>
+        )
+      }
+
+      <p class="mt-3 max-w-2xl text-base font-medium leading-relaxed opacity-90">
+        {description}
+      </p>
+
+      {
+        award && (
+          <div class="nb-border-ink nb-shadow-ink-sm mt-5 inline-block bg-[#ffdc44] px-4 py-2 font-mono text-xs font-bold uppercase text-[#111018]">
+            {award}
+          </div>
+        )
+      }
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        {
+          demoUrl && (
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nb-border-ink nb-shadow-ink-sm nb-lift-ink inline-flex items-center gap-2 bg-[#f8f5ea] px-5 py-2.5 font-mono text-xs font-bold uppercase text-[#111018]"
+            >
+              <span>{t.projects.liveDemo}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+        {
+          repoUrl && (
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nb-border-ink nb-shadow-ink-sm nb-lift-ink inline-flex items-center gap-2 bg-[#111018] px-5 py-2.5 font-mono text-xs font-bold uppercase text-[#d4ff27]"
+            >
+              <span>{t.projects.sourceCode}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    <!-- Metadata bar -->
+    <dl class="nb-border nb-shadow mt-8 grid grid-cols-2 divide-y-[3px] divide-[var(--border)] bg-[var(--surface)] sm:grid-cols-4 sm:divide-x-[3px] sm:divide-y-0">
+      <div class="p-4 sm:p-5">
+        <dt class="font-mono text-[11px] font-bold uppercase text-[var(--fg-muted)]">
+          {t.projects.roleLabel}
+        </dt>
+        <dd class="mt-1 text-sm font-bold text-[var(--fg)]">{role}</dd>
+      </div>
+      <div class="p-4 sm:p-5">
+        <dt class="font-mono text-[11px] font-bold uppercase text-[var(--fg-muted)]">
+          {t.projects.dateLabel}
+        </dt>
+        <dd class="mt-1 font-mono text-sm font-bold text-[var(--fg)]">{year}</dd>
+      </div>
+      <div class="p-4 sm:p-5">
+        <dt class="font-mono text-[11px] font-bold uppercase text-[var(--fg-muted)]">
+          {t.projects.statusLabel}
+        </dt>
+        <dd class="mt-1 text-sm font-bold text-[var(--fg)]">{status}</dd>
+      </div>
+      <div class="p-4 sm:p-5">
+        <dt class="font-mono text-[11px] font-bold uppercase text-[var(--fg-muted)]">
+          {t.projects.stackLabel}
+        </dt>
+        <dd class="mt-1 font-mono text-xs font-bold text-[var(--fg)]">
+          {tags.join(" · ")}
+        </dd>
+      </div>
+    </dl>
+
+    <div class="nb-border nb-shadow prose-content mt-8 bg-[var(--surface)] p-6 sm:p-10">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

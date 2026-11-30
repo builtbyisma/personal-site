@@ -1,0 +1,20 @@
+---
+import { render } from "astro:content";
+import ProjectLayout from "@/layouts/ProjectLayout.astro";
+import { getProjectSlug, getProjectsByLocale } from "@/lib/projects";
+
+export async function getStaticPaths() {
+  const projects = await getProjectsByLocale("en");
+  return projects.map((project) => ({
+    params: { slug: getProjectSlug(project) },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<ProjectLayout {...project.data}>
+  <Content />
+</ProjectLayout>

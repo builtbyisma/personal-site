@@ -1,0 +1,28 @@
+---
+import { getDictionary, getLocalizedPath } from "@/i18n/utils";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const locale = "es";
+const t = getDictionary(locale);
+---
+
+<BaseLayout title="404" description={t.notFound.description} locale={locale}>
+  <section class="nb-border-ink nb-shadow-lg my-12 bg-[#ffdc44] p-8 text-[#111018] sm:p-14">
+    <span class="inline-block bg-[#111018] px-3 py-1 font-mono text-xs font-bold uppercase text-[#d4ff27]">
+      ERROR // 404
+    </span>
+    <h1 class="font-display mt-5 text-5xl leading-[0.92] sm:text-7xl">
+      {t.notFound.title}
+    </h1>
+    <p class="mt-4 max-w-md text-base font-bold text-[#111018]/80">
+      {t.notFound.description}
+    </p>
+    <a
+      href={getLocalizedPath("home", locale)}
+      class="nb-border-ink nb-shadow-ink-sm nb-lift-ink mt-8 inline-flex items-center gap-2 bg-[#111018] px-6 py-3 font-mono text-xs font-bold uppercase text-[#d4ff27]"
+    >
+      <span aria-hidden="true">←</span>
+      <span>{t.notFound.backHome}</span>
+    </a>
+  </section>
+</BaseLayout>

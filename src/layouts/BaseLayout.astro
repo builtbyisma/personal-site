@@ -1,0 +1,113 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Footer from "@/components/layout/Footer.astro";
+import Header from "@/components/layout/Header.astro";
+import { siteConfig } from "@/data/site";
+import { getAlternatePath, type Locale } from "@/i18n/utils";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+}
+
+const { title, description, locale } = Astro.props;
+const fullTitle = `${title} // ${siteConfig.handle}`;
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url.origin,
+);
+const esUrl = new URL(
+  getAlternatePath(Astro.url.pathname, "es"),
+  Astro.site ?? Astro.url.origin,
+);
+const enUrl = new URL(
+  getAlternatePath(Astro.url.pathname, "en"),
+  Astro.site ?? Astro.url.origin,
+);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+
+    <!-- Bold Neo-Brutalist Typography: Archivo Black + Space Grotesk + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === "es" ? "es_ES" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <ClientRouter />
+
+    <script is:inline>
+      (() => {
+        const applyTheme = () => {
+          const stored = localStorage.getItem("theme");
+          const isDark = stored === "dark";
+          document.documentElement.classList.toggle("dark", isDark);
+        };
+        applyTheme();
+        document.addEventListener("astro:after-swap", applyTheme);
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg)] text-[var(--fg)] transition-colors duration-200">
+    <Header locale={locale} />
+    <main class="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-12">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+
+    <script>
+      function initReveals() {
+        const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
+        if (!elements.length) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          for (const el of elements) el.classList.add("is-visible");
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.05 },
+        );
+
+        for (const el of elements) {
+          observer.observe(el);
+        }
+      }
+
+      document.addEventListener("astro:page-load", initReveals);
+    </script>
+  </body>
+</html>
