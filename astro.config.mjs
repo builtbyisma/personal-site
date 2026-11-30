@@ -4,8 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // TODO: Sustituye por tu dominio real de Cloudflare (y añade public/CNAME)
-  site: "https://example.com",
+  site: "https://builtbyisma.dev",
   output: "static",
   i18n: {
     defaultLocale: "es",

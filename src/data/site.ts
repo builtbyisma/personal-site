@@ -3,12 +3,12 @@ export const siteConfig = {
   fullName: "Ismael Sánchez Faz",
   handle: "@BUILTBYISMA",
   siteName: "Isma — Full-Stack Software Engineer",
-  email: "hola@example.com",
+  email: "hi@builtbyisma.dev",
   location: "Alicante, Spain (CET)",
   socials: [
     { name: "GitHub", href: "https://github.com/builtbyisma" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/builtbyisma/" },
     { name: "RaceShelf", href: "https://raceshelf.com" },
-    { name: "LinkedIn", href: "https://linkedin.com/in/builtbyisma" },
   ],
   cvFiles: {
     es: "/cv/cv-es.pdf",

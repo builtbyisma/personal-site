@@ -12,7 +12,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 const cv = cvByLocale[locale];
-const cvHref = siteConfig.cvFiles[locale];
+const linkedinUrl =
+  siteConfig.socials.find((s) => s.name === "LinkedIn")?.href ??
+  "https://www.linkedin.com/in/builtbyisma/";
 
 const skillAccentMap = {
   violet: "bg-[#793dff] text-[#f8f5ea]",
@@ -40,12 +42,13 @@ const skillAccentMap = {
       </div>
 
       <a
-        href={cvHref}
-        download
+        href={linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         class="nb-border-ink nb-shadow-ink-sm nb-lift-ink inline-flex shrink-0 items-center gap-2 self-start bg-[#111018] px-5 py-3 font-mono text-xs font-bold uppercase text-[#f8f5ea] sm:self-auto"
       >
-        <span>{t.about.downloadCv}</span>
-        <span aria-hidden="true">↓</span>
+        <span>{locale === "es" ? "Ver perfil en LinkedIn" : "View LinkedIn Profile"}</span>
+        <span aria-hidden="true">↗</span>
       </a>
     </div>
 
@@ -124,10 +127,53 @@ const skillAccentMap = {
       </div>
     </div>
 
+    <!-- Certifications & Languages -->
+    <div class="mt-14 grid gap-6 md:grid-cols-2">
+      <div class="nb-border nb-shadow bg-[var(--surface)]" data-reveal>
+        <div class="border-b-[3px] border-[var(--border)] bg-[#793dff] px-5 py-3 font-mono text-xs font-bold uppercase text-[#f8f5ea]">
+          03 // {t.about.certificationsTitle}
+        </div>
+        <ul class="divide-y-2 divide-[var(--border)]/15 p-5">
+          {
+            cv.certifications.map((cert) => (
+              <li class="py-3 first:pt-0 last:pb-0">
+                <p class="font-display text-xl text-[var(--fg)]">{cert.name}</p>
+                <p class="mt-0.5 font-mono text-xs font-bold uppercase text-[var(--fg-muted)]">
+                  {cert.issuer}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div
+        class="nb-border nb-shadow bg-[var(--surface)]"
+        data-reveal
+        style="--delay: 70ms"
+      >
+        <div class="border-b-[3px] border-[var(--border)] bg-[#ffdc44] px-5 py-3 font-mono text-xs font-bold uppercase text-[#111018]">
+          04 // {t.about.languagesTitle}
+        </div>
+        <ul class="divide-y-2 divide-[var(--border)]/15 p-5">
+          {
+            cv.languages.map((lang) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-2 py-3 first:pt-0 last:pb-0">
+                <span class="font-display text-xl text-[var(--fg)]">{lang.name}</span>
+                <span class="bg-[#111018] px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#d4ff27]">
+                  {lang.level}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
     <!-- Skills -->
     <div class="mt-14">
       <span class="inline-block bg-[#111018] px-3 py-1 font-mono text-xs font-bold uppercase text-[#ff5836]">
-        03 // {t.about.skillsTitle}
+        05 // {t.about.skillsTitle}
       </span>
       <h2 class="font-display mt-3 text-3xl text-[var(--fg)] sm:text-4xl">
         {t.about.skillsTitle}

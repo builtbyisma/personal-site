@@ -73,12 +73,14 @@ export const en: Dictionary = {
     subtitle:
       "I care deeply about clean architecture, user experience, and understanding systems from the inside out.",
     bioParagraphs: [
-      "I'm a Software Engineering student at the University of Alicante who loves turning ideas into shipped, maintainable products—from full-stack web apps to distributed systems and developer tooling.",
-      "Whether I'm building my flagship motorsport platform RaceShelf, self-hosting services on Linux, or automating workflows with CI/CD, I enjoy owning the full lifecycle from concept to production.",
+      "In the final stretch of my Computer Engineering degree at the University of Alicante (specializing in Software Engineering). Somewhere between distributed systems, databases, and software design classes, I realized web development is what I enjoy the most.",
+      "I learn best by building and tinkering, so I spend my free time on RaceShelf: a web app for tracking and logging motorsport competitions, built with Vue.js, PostgreSQL, and Supabase. I'm looking to make the jump into the industry in a software development or web engineering role.",
     ],
     downloadCv: "Download CV (PDF)",
-    experienceTitle: "Key Experience & Products",
+    experienceTitle: "Key Products & Projects",
     educationTitle: "Education",
+    certificationsTitle: "Certifications",
+    languagesTitle: "Languages",
     skillsTitle: "Tech Stack",
   },
   contact: {

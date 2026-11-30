@@ -71,12 +71,14 @@ export const es = {
     subtitle:
       "Me apasiona entender los sistemas por dentro y llevar un producto de la idea inicial hasta producción.",
     bioParagraphs: [
-      "Soy estudiante de Ingeniería Informática en la Universidad de Alicante y desarrollador Full-Stack. Disfruto convirtiendo ideas en software real, rápido y bien estructurado.",
-      "Me importan la arquitectura limpia, la experiencia de usuario y dominar todo el ciclo de vida: desde diseñar y programar RaceShelf hasta desplegar servicios self-hosted en Linux o automatizar pipelines con CI/CD.",
+      "Estoy en la recta final del Grado en Ingeniería Informática en la Universidad de Alicante, especializado en Ingeniería del Software. Entre clases de sistemas distribuidos, bases de datos y diseño de software descubrí que el desarrollo web es lo que más disfruto.",
+      "Aprendo mejor construyendo y probando cosas reales, así que dedico mi tiempo libre a RaceShelf: una aplicación web para registrar y seguir competiciones de motorsport hecha con Vue, PostgreSQL y Supabase. Busco dar el salto a la industria en un rol de desarrollo de software o ingeniería web.",
     ],
     downloadCv: "Descargar CV (PDF)",
-    experienceTitle: "Experiencia y Proyectos Clave",
+    experienceTitle: "Productos y Proyectos Clave",
     educationTitle: "Formación",
+    certificationsTitle: "Certificaciones",
+    languagesTitle: "Idiomas",
     skillsTitle: "Tech Stack",
   },
   contact: {

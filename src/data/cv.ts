@@ -17,6 +17,16 @@ export interface EducationItem {
   details?: string;
 }
 
+export interface CertificationItem {
+  name: string;
+  issuer: string;
+}
+
+export interface LanguageItem {
+  name: string;
+  level: string;
+}
+
 export interface SkillGroup {
   category: string;
   accent: "violet" | "vermilion" | "lime";
@@ -33,6 +43,8 @@ export interface CvData {
   coreFocus: FocusItem[];
   experience: ExperienceItem[];
   education: EducationItem[];
+  certifications: CertificationItem[];
+  languages: LanguageItem[];
   skills: SkillGroup[];
 }
 
@@ -74,7 +86,7 @@ export const cvByLocale: Record<Locale, CvData> = {
         summary:
           "Diseño, arquitectura y desarrollo end-to-end de la plataforma social para aficionados al motorsport (F1, MotoGP, WEC y más).",
         highlights: [
-          "Plataforma completa para registrar carreras vistas, puntuar y reseñar Grandes Premios, crear listas y seguir calendarios.",
+          "Aplicación web para registrar carreras vistas, puntuar y reseñar Grandes Premios, crear listas y seguir calendarios.",
           "Construida desde cero con Vue 3, TypeScript, Supabase, PostgreSQL y Tailwind CSS, evolucionando de TFG a producto de comunidad.",
         ],
         stack: [
@@ -101,16 +113,43 @@ export const cvByLocale: Record<Locale, CvData> = {
     ],
     education: [
       {
-        degree: "Grado en Ingeniería Informática",
-        institution: "Universidad de Alicante (UA)",
-        period: "En curso",
+        degree: "Grado en Ingeniería Informática — Ingeniería del Software",
+        institution: "UA · Universidad de Alicante / Universitat d'Alacant",
+        period: "Sep 2022 — Actualidad",
         details:
-          "Foco en Ingeniería del Software, Sistemas Distribuidos, bases de datos y arquitectura web.",
+          "En la recta final del grado, especializado en Ingeniería del Software, sistemas distribuidos, bases de datos y desarrollo web.",
+      },
+      {
+        degree: "Doble Grado en Ingeniería Informática y ADE",
+        institution: "UA · Universidad de Alicante / Universitat d'Alacant",
+        period: "Sep 2021 — Jul 2022",
+        details:
+          "Primer curso en Informática, Administración y Dirección de Empresas y Economía antes de centrarme al 100 % en Ingeniería Informática.",
+      },
+    ],
+    certifications: [
+      {
+        name: "C1 Advanced (CAE)",
+        issuer: "Cambridge Assessment English",
+      },
+      {
+        name: "ClickUp Expert",
+        issuer: "ClickUp",
+      },
+    ],
+    languages: [
+      {
+        name: "Español",
+        level: "Nativo o bilingüe",
+      },
+      {
+        name: "Inglés",
+        level: "Competencia profesional completa (C1)",
       },
     ],
     skills: [
       {
-        category: "Frontend",
+        category: "Frontend & Diseño",
         accent: "violet",
         items: [
           "Vue 3",
@@ -123,7 +162,7 @@ export const cvByLocale: Record<Locale, CvData> = {
         ],
       },
       {
-        category: "Backend & Data",
+        category: "Backend & Datos",
         accent: "vermilion",
         items: [
           "Java",
@@ -137,7 +176,7 @@ export const cvByLocale: Record<Locale, CvData> = {
         ],
       },
       {
-        category: "Systems & DevOps",
+        category: "Sistemas, DevOps & Agile",
         accent: "lime",
         items: [
           "Linux",
@@ -148,6 +187,7 @@ export const cvByLocale: Record<Locale, CvData> = {
           "GitHub Actions",
           "Azure",
           "Git",
+          "Metodologías ágiles",
         ],
       },
     ],
@@ -189,7 +229,7 @@ export const cvByLocale: Record<Locale, CvData> = {
         summary:
           "End-to-end design, architecture, and engineering of the social platform for motorsport fans across F1, MotoGP, WEC, and more.",
         highlights: [
-          "Full-stack platform to log watched races, rate and review Grands Prix, curate custom lists, and track event calendars.",
+          "Full-stack web app to log watched races, rate and review Grands Prix, curate custom lists, and track event calendars.",
           "Built from concept to production with Vue 3, TypeScript, Supabase, PostgreSQL, and Tailwind CSS.",
         ],
         stack: [
@@ -216,16 +256,43 @@ export const cvByLocale: Record<Locale, CvData> = {
     ],
     education: [
       {
-        degree: "B.Sc. in Computer Engineering",
-        institution: "University of Alicante (UA)",
-        period: "In progress",
+        degree: "Degree in Computer Engineering — Software Engineering",
+        institution: "UA · University of Alicante / Universitat d'Alacant",
+        period: "Sep 2022 — Present",
         details:
-          "Focus on Software Engineering, Distributed Systems, databases, and full-stack web architecture.",
+          "In the final stretch of the degree, specializing in Software Engineering, distributed systems, databases, and web development.",
+      },
+      {
+        degree: "Double Degree in Computer Engineering & Business Management",
+        institution: "UA · University of Alicante / Universitat d'Alacant",
+        period: "Sep 2021 — Jul 2022",
+        details:
+          "First year across Computer Science, Business, and Economics before focusing full-time on Computer Engineering.",
+      },
+    ],
+    certifications: [
+      {
+        name: "C1 Advanced (CAE)",
+        issuer: "Cambridge Assessment English",
+      },
+      {
+        name: "ClickUp Expert",
+        issuer: "ClickUp",
+      },
+    ],
+    languages: [
+      {
+        name: "Spanish",
+        level: "Native or Bilingual",
+      },
+      {
+        name: "English",
+        level: "Full Professional (C1)",
       },
     ],
     skills: [
       {
-        category: "Frontend",
+        category: "Frontend & Design",
         accent: "violet",
         items: [
           "Vue 3",
@@ -252,7 +319,7 @@ export const cvByLocale: Record<Locale, CvData> = {
         ],
       },
       {
-        category: "Systems & DevOps",
+        category: "Systems, DevOps & Agile",
         accent: "lime",
         items: [
           "Linux",
@@ -263,6 +330,7 @@ export const cvByLocale: Record<Locale, CvData> = {
           "GitHub Actions",
           "Azure",
           "Git",
+          "Agile Methodologies",
         ],
       },
     ],
