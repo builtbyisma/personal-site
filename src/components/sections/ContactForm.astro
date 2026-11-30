@@ -8,7 +8,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
+const accessKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  "8033fc4f-ba61-48c0-a9be-0c098dbe603f";
 ---
 
 <div class="grid gap-8 lg:grid-cols-12">
@@ -63,7 +65,7 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     id="contact-form"
     data-reveal
     style="--delay: 80ms"
-    data-endpoint={endpoint}
+    data-access-key={accessKey}
     data-msg-sending={t.contact.formSending}
     data-msg-submit={t.contact.formSubmit}
     data-msg-success={t.contact.formSuccess}
@@ -71,8 +73,16 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
     data-msg-unconfigured={t.contact.formNotConfigured}
     class="nb-border nb-shadow space-y-6 bg-[var(--surface)] p-6 sm:p-8 lg:col-span-7"
   >
-    <!-- Honeypot antispam -->
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" />
+    <!-- Web3Forms metadata & official honeypot -->
+    <input type="hidden" name="from_name" value="builtbyisma.dev" />
+    <input
+      type="checkbox"
+      name="botcheck"
+      tabindex="-1"
+      autocomplete="off"
+      class="hidden"
+      style="display: none;"
+    />
 
     <div class="grid gap-6 sm:grid-cols-2">
       <div>
@@ -84,6 +94,7 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
           name="name"
           type="text"
           required
+          autocomplete="name"
           placeholder={t.contact.formNamePlaceholder}
           class="nb-border mt-2 w-full bg-[var(--bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--fg)] placeholder:text-[var(--fg-muted)]/60"
         />
@@ -98,10 +109,25 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
           name="email"
           type="email"
           required
+          autocomplete="email"
           placeholder={t.contact.formEmailPlaceholder}
           class="nb-border mt-2 w-full bg-[var(--bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--fg)] placeholder:text-[var(--fg-muted)]/60"
         />
       </div>
+    </div>
+
+    <div>
+      <label for="subject" class="block font-mono text-xs font-bold uppercase text-[var(--fg)]">
+        {t.contact.formSubject}
+      </label>
+      <input
+        id="subject"
+        name="subject"
+        type="text"
+        required
+        placeholder={t.contact.formSubjectPlaceholder}
+        class="nb-border mt-2 w-full bg-[var(--bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--fg)] placeholder:text-[var(--fg-muted)]/60"
+      />
     </div>
 
     <div>
@@ -118,17 +144,22 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
       ></textarea>
     </div>
 
-    <div class="flex flex-wrap items-center gap-4 pt-1">
+    <div class="space-y-4 pt-1">
       <button
         type="submit"
         id="contact-submit"
         class="nb-border-ink nb-shadow-ink-sm nb-lift-ink inline-flex items-center gap-2 bg-[#793dff] px-6 py-3 font-mono text-xs font-bold uppercase text-[#f8f5ea] disabled:opacity-60"
       >
-        <span>{t.contact.formSubmit}</span>
+        <span id="contact-submit-label">{t.contact.formSubmit}</span>
         <span aria-hidden="true">→</span>
       </button>
 
-      <p id="contact-status" role="status" aria-live="polite" class="hidden font-mono text-xs font-bold"></p>
+      <p
+        id="contact-status"
+        role="status"
+        aria-live="polite"
+        class="hidden nb-border-ink px-4 py-3 font-mono text-xs font-bold"
+      ></p>
     </div>
   </form>
 </div>
@@ -137,41 +168,56 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
   function bindContactForm() {
     const form = document.getElementById("contact-form") as HTMLFormElement | null;
     const submitBtn = document.getElementById("contact-submit") as HTMLButtonElement | null;
+    const submitLabel = document.getElementById("contact-submit-label");
     const statusEl = document.getElementById("contact-status");
 
-    if (form && submitBtn && statusEl) {
+    if (form && submitBtn && submitLabel && statusEl) {
       form.onsubmit = async (event) => {
         event.preventDefault();
-        const endpoint = form.dataset.endpoint;
-        if (!endpoint) {
+        const accessKey = form.dataset.accessKey?.trim();
+
+        if (!accessKey) {
           statusEl.textContent = form.dataset.msgUnconfigured ?? "";
-          statusEl.className = "font-mono text-xs font-bold text-[#ff5836]";
+          statusEl.className =
+            "nb-border-ink bg-[#ffdc44] px-4 py-3 font-mono text-xs font-bold text-[#111018]";
           return;
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = form.dataset.msgSending ?? "...";
+        submitLabel.textContent = form.dataset.msgSending ?? "...";
+        statusEl.className = "hidden";
 
         try {
-          const response = await fetch(endpoint, {
+          const formData = new FormData(form);
+          formData.append("access_key", accessKey);
+          const payload = Object.fromEntries(formData.entries());
+
+          const response = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            body: new FormData(form),
-            headers: { Accept: "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(payload),
           });
 
-          if (response.ok) {
+          const result = (await response.json()) as { success?: boolean };
+
+          if (response.ok && result.success) {
             form.reset();
             statusEl.textContent = form.dataset.msgSuccess ?? "";
-            statusEl.className = "font-mono text-xs font-bold text-emerald-600 dark:text-[#d4ff27]";
+            statusEl.className =
+              "nb-border-ink bg-[#d4ff27] px-4 py-3 font-mono text-xs font-bold text-[#111018]";
           } else {
-            throw new Error("Request failed");
+            throw new Error("Web3Forms submission failed");
           }
         } catch {
           statusEl.textContent = form.dataset.msgError ?? "";
-          statusEl.className = "font-mono text-xs font-bold text-[#ff5836]";
+          statusEl.className =
+            "nb-border-ink bg-[#ff5836] px-4 py-3 font-mono text-xs font-bold text-[#f8f5ea]";
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = form.dataset.msgSubmit ?? "";
+          submitLabel.textContent = form.dataset.msgSubmit ?? "";
         }
       };
     }

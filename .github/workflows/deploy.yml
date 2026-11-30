@@ -26,6 +26,8 @@ jobs:
         with:
           package-manager: npm
           node-version: 22
+        env:
+          PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ vars.PUBLIC_WEB3FORMS_ACCESS_KEY }}
 
   deploy:
     needs: build

@@ -95,6 +95,8 @@ export const en: Dictionary = {
     formNamePlaceholder: "Your name",
     formEmail: "Email",
     formEmailPlaceholder: "you@email.com",
+    formSubject: "Subject",
+    formSubjectPlaceholder: "Job opportunity, project, collaboration...",
     formMessage: "Message",
     formMessagePlaceholder: "Tell me about the role, project, or idea...",
     formSubmit: "Send message",
@@ -102,7 +104,7 @@ export const en: Dictionary = {
     formSuccess: "Message sent! Thanks for reaching out, I'll reply soon.",
     formError: "Could not send your message. Feel free to email me directly.",
     formNotConfigured:
-      "The contact form endpoint isn't configured in .env yet. Use the direct email button.",
+      "PUBLIC_WEB3FORMS_ACCESS_KEY isn't configured in .env yet. Feel free to email me directly in the meantime.",
     directTitle: "Direct email",
     copyEmail: "Copy email",
     copiedEmail: "Copied!",

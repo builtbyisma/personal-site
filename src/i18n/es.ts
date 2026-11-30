@@ -93,6 +93,8 @@ export const es = {
     formNamePlaceholder: "Tu nombre",
     formEmail: "Email",
     formEmailPlaceholder: "tu@email.com",
+    formSubject: "Asunto",
+    formSubjectPlaceholder: "Oportunidad laboral, proyecto, colaboración...",
     formMessage: "Mensaje",
     formMessagePlaceholder: "Cuéntame sobre el proyecto, oportunidad o idea...",
     formSubmit: "Enviar mensaje",
@@ -102,7 +104,7 @@ export const es = {
     formError:
       "No se pudo enviar el mensaje. Escríbeme directamente por email.",
     formNotConfigured:
-      "El endpoint del formulario aún no está configurado en .env. Usa el botón de correo directo.",
+      "Falta configurar PUBLIC_WEB3FORMS_ACCESS_KEY en .env. Mientras tanto puedes escribirme por email directo.",
     directTitle: "Email directo",
     copyEmail: "Copiar email",
     copiedEmail: "¡Copiado!",

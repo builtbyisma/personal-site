@@ -24,5 +24,7 @@ npm run format     # Formatear código con Biome
    - Añade tus PDFs en `public/cv/cv-es.pdf` y `public/cv/cv-en.pdf`.
 3. **Proyectos**:
    - Añade o edita archivos `.mdx` en `src/content/projects/es/` y `src/content/projects/en/` usando el mismo nombre de archivo en ambos idiomas para mantener sincronizado el selector de idioma.
-4. **Formulario de contacto**:
-   - Copia `.env.example` a `.env` y define `PUBLIC_CONTACT_ENDPOINT` (por ejemplo de Formspree o Web3Forms). Añade también esa variable en GitHub Actions (`Settings > Secrets and variables > Actions > Variables`) si quieres usarla en producción.
+4. **Formulario de contacto (Web3Forms)**:
+   - Crea tu Access Key gratuita en [web3forms.com](https://web3forms.com/) usando `hi@builtbyisma.dev`.
+   - En local: copia `.env.example` a `.env` y define `PUBLIC_WEB3FORMS_ACCESS_KEY=<tu-key>`.
+   - En producción (GitHub Pages): crea la variable `PUBLIC_WEB3FORMS_ACCESS_KEY` en `Settings > Secrets and variables > Actions > Variables` (el workflow `.github/workflows/deploy.yml` ya la inyecta automáticamente en el build).
