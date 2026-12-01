@@ -103,7 +103,7 @@ export const cvByLocale: Record<Locale, CvData> = {
         period: "2025",
         location: "Parque Científico de Alicante",
         summary:
-          "Plataforma colaborativa peer-to-peer para que estudiantes universitarios compartan apuntes y conecten entre asignaturas.",
+          "Plataforma universitaria sin anuncios para compartir apuntes de calidad, colaborar en proyectos y conectar talento estudiantil con empresas.",
         highlights: [
           "Finalista en la categoría Start-Up de los Premios Impulso 2025 (Parque Científico de la Universidad de Alicante).",
           "Desarrollo del producto y landing con Vue y Supabase enfocado en simplicidad y velocidad.",
@@ -246,7 +246,7 @@ export const cvByLocale: Record<Locale, CvData> = {
         period: "2025",
         location: "Alicante Science Park",
         summary:
-          "Collaborative peer-to-peer platform for university students to share study notes and connect across courses.",
+          "Ad-free university platform to share quality study notes, collaborate on projects, and connect student talent with companies.",
         highlights: [
           "Start-Up Track Finalist at the Impulso Awards 2025 (Alicante Science Park).",
           "Built with Vue and Supabase with a focus on fast search and clean UX.",
