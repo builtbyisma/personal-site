@@ -11,7 +11,12 @@ const { locale } = Astro.props;
 const t = getDictionary(locale);
 ---
 
-<BaseLayout title={t.contact.metaTitle} description={t.contact.metaDescription} locale={locale}>
+<BaseLayout
+  title={t.contact.metaTitle}
+  description={t.contact.metaDescription}
+  locale={locale}
+  ogImage={`/og/contact-${locale}.png`}
+>
   <section>
     <div
       data-reveal

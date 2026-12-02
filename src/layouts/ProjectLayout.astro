@@ -3,6 +3,7 @@ import { getDictionary, getLocalizedPath, type Locale } from "@/i18n/utils";
 import BaseLayout from "./BaseLayout.astro";
 
 interface Props {
+  slug: string;
   title: string;
   tagline?: string;
   description: string;
@@ -20,6 +21,7 @@ interface Props {
 }
 
 const {
+  slug,
   title,
   tagline,
   description,
@@ -47,7 +49,13 @@ const headerAccent = {
 }[accent];
 ---
 
-<BaseLayout title={title} description={description} locale={locale}>
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={`/og/projects/${locale}/${slug}.png`}
+  ogImageAlt={`${title} — ${tagline ?? description}`}
+>
   <article>
     <a
       href={getLocalizedPath("projects", locale)}

@@ -23,7 +23,12 @@ const skillAccentMap = {
 } as const;
 ---
 
-<BaseLayout title={t.about.metaTitle} description={t.about.metaDescription} locale={locale}>
+<BaseLayout
+  title={t.about.metaTitle}
+  description={t.about.metaDescription}
+  locale={locale}
+  ogImage={`/og/about-${locale}.png`}
+>
   <section>
     <div
       data-reveal

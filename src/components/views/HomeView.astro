@@ -33,7 +33,12 @@ const skillAccentMap = {
 } as const;
 ---
 
-<BaseLayout title={t.home.metaTitle} description={t.home.metaDescription} locale={locale}>
+<BaseLayout
+  title={t.home.metaTitle}
+  description={t.home.metaDescription}
+  locale={locale}
+  ogImage={`/og/home-${locale}.png`}
+>
   <!-- HERO POSTER (directly inspired by builtbyisma/assets/isma-header.svg) -->
   <section
     data-reveal

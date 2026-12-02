@@ -14,7 +14,12 @@ const projects = await getProjectsByLocale(locale);
 const categories = [...new Set(projects.map((p) => p.data.category))];
 ---
 
-<BaseLayout title={t.projects.metaTitle} description={t.projects.metaDescription} locale={locale}>
+<BaseLayout
+  title={t.projects.metaTitle}
+  description={t.projects.metaDescription}
+  locale={locale}
+  ogImage={`/og/projects-${locale}.png`}
+>
   <section>
     <div
       data-reveal
